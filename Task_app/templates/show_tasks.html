@@ -1,0 +1,34 @@
+{% extends "base.html" %} {% block content%}
+<div style="width: 80%; margin: auto">
+  <h1 style="width: 30%; margin: auto">List of Tasks</h1>
+  {% if task_list %}
+  <table class="table table-striped table-hover table-bordered">
+    <thead>
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Description</th>
+        <th scope="col">Status</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in task_list %}
+      <tr>
+        <td>{{item.taskTitle}}</td>
+        <td>{{item.taskDescription}}</td>
+        <td>{% if not item.is_completed%} <p>Incomplete</p> {% endif%} </td>
+        <td>
+          <a href="{% url 'delete' pk=item.id %}" class="btn btn-danger">Delete</a>
+          <a href="{% url 'edit' pk=item.id %}" class="btn btn-primary">Edit</a>
+          <a href="{% url 'complete tasks' pk=item.id%}" class="btn btn-success">Completed</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <br />
+  <h3 style="width: 30%; margin: auto">No Data Available</h3>
+  {% endif %}
+</div>
+{% endblock %}
